@@ -4,7 +4,7 @@ Minimal test project for manual validation of `reqstool-java-maven-plugin`.
 
 ## Prerequisites
 
-- Java 21+
+- Java 25+
 - Maven 3.9+
 - `reqstool` CLI: `pip install reqstool`
 

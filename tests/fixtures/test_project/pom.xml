@@ -10,7 +10,7 @@
     <description>Minimal test project for reqstool-java-maven-plugin</description>
 
     <properties>
-        <java.version>21</java.version>
+        <java.version>25</java.version>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
         <maven.test.failure.ignore>true</maven.test.failure.ignore>
