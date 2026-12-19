@@ -1,79 +1,28 @@
-= reqstool Maven Plugin
-:page-aliases: 1.0.4@ROOT:index.adoc
+= reqstool Maven plugin
+:description: A Maven plugin that packages annotations, dataset and test results into a reqstool artifact.
 
-This Maven plugin generates a ZIP artifact containing combined annotations and various reports for reqstool. It provides sensible defaults while allowing full customization.
+The reqstool Maven plugin collects the annotations written by the xref:reqstool-java-annotations::index.adoc[Java annotations] processor, adds your dataset and test results, and packages them into a reqstool artifact.
+The xref:reqstool-client::index.adoc[reqstool CLI] analyzes that artifact.
+For Gradle projects, use the xref:reqstool-java-gradle-plugin::index.adoc[Gradle plugin].
 
-== Features
+== What it does
 
-* *Sensible defaults*: Works out of the box with standard Maven project layouts
-* *Automatic lifecycle integration*: Runs in the `verify` phase to ensure tests complete first
-* *Maven repository publishing*: ZIP artifact is attached for deployment to Maven repositories
-* *Combines annotations*: Merges requirements annotations from implementation and test code
-* *Assembles ZIP artifact*: Creates structured ZIP containing requirements, test results, and configuration
+The goal `assemble-and-attach-zip-artifact` runs in the `verify` phase, after the tests.
+It does three things:
 
-== Quick Start
-
-=== Add the plugin
-
-[source,xml]
-----
-<build>
-    <plugins>
-        <plugin>
-            <groupId>io.github.reqstool</groupId>
-            <artifactId>reqstool-maven-plugin</artifactId>
-            <version>1.0.4</version>
-            <executions>
-                <execution>
-                    <goals>
-                        <goal>assemble-and-attach-zip-artifact</goal>
-                    </goals>
-                </execution>
-            </executions>
-            <configuration>
-                <datasetPath>${project.basedir}/docs/reqstool</datasetPath>
-            </configuration>
-        </plugin>
-    </plugins>
-</build>
-----
-
-=== Default behavior
-
-The plugin automatically:
-
-1. Runs during the `verify` phase (after all tests complete)
-2. Combines annotation files from `target/generated-sources/` and `target/generated-test-sources/`
-3. Creates a ZIP artifact in `target/reqstool/` containing:
-   * `requirements.yml` (from `datasetPath` directory)
-   * `software_verification_cases.yml` (optional)
-   * `manual_verification_results.yml` (optional)
-   * `annotations.yml` (combined annotations)
-   * `test_results/` (XML test results matching `testResults` patterns)
-   * `reqstool_config.yml` (configuration manifest)
-4. Attaches the ZIP for deployment to Maven repositories
-
-=== Minimal setup
-
-Create a dataset directory with a `requirements.yml` file:
-
-[source]
-----
-my-project/
-├── pom.xml
-├── docs/reqstool/
-│   └── requirements.yml  (mandatory)
-└── src/
-----
-
-Run `mvn verify` and the ZIP artifact will be created automatically.
+. Combines the annotation files of the main and test code into one `annotations.yml`.
+. Writes `<finalName>-reqstool.zip` to `target/reqstool`. The ZIP contains the dataset files, `annotations.yml`, the test results you configure and a generated `reqstool_config.yml`.
+. Attaches the ZIP to the project with the classifier `reqstool`, so `install` and `deploy` publish it.
 
 == Prerequisites
 
-* Maven 3.9+
-* Java 25+
-* A `requirements.yml` file in the dataset directory (default: `reqstool/`)
+* JDK 25 or later
+* Maven 3.9 or later
+* The xref:reqstool-java-annotations::installation.adoc[Java annotations and processor] set up in your project
+* A dataset with at least a `requirements.yml`
 
-== License
+== Next steps
 
-MIT License.
+* xref:installation.adoc[Add the plugin] to your `pom.xml`.
+* xref:usage.adoc[Build and check] the artifact.
+* New to reqstool? Start with xref:reqstool::getting-started.adoc[Getting started].

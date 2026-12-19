@@ -1,0 +1,23 @@
+= Troubleshooting
+:description: Fix common problems when building a reqstool artifact with the Maven plugin.
+
+== The combined annotations.yml is empty
+
+The build succeeds and `target/reqstool/annotations.yml` contains `requirement_annotations: {}`.
+The annotation processor did not run. Check the setup in xref:installation.adoc#set-up-the-annotations[Set up the annotations].
+
+== The ZIP has no test_results
+
+`testResults` has no default.
+Set it as shown in xref:installation.adoc#add-the-plugin[Add the plugin].
+A pattern such as `target/surefire-reports/**/*.xml` does not match files directly in `surefire-reports`. Use `target/surefire-reports/*.xml`.
+
+== The build fails with "Missing mandatory requirements.yml"
+
+`datasetPath` defaults to `reqstool` in the project directory.
+Set it to the directory with your `requirements.yml`, for example `${project.basedir}/docs/reqstool`.
+
+== A -Dreqstool property has no effect
+
+A command-line property applies only to parameters that `<configuration>` does not set.
+Remove the parameter from the `pom.xml` to override it from the command line.
