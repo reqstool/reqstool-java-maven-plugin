@@ -3,8 +3,36 @@
 
 == Set up the annotations
 
-Add the dependency, and list the same artifact in `annotationProcessorPaths` of `maven-compiler-plugin`, as described in xref:reqstool-java-annotations::installation.adoc#maven[Java annotations: Installation].
+Add the dependency, and list the same artifact in `annotationProcessorPaths` of `maven-compiler-plugin`:
+
+.pom.xml
+[source,xml]
+----
+<dependency>
+    <groupId>io.github.reqstool</groupId>
+    <artifactId>reqstool-java-annotations</artifactId>
+    <version>VERSION</version>
+</dependency>
+
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-compiler-plugin</artifactId>
+    <configuration>
+        <annotationProcessorPaths>
+            <path>
+                <groupId>io.github.reqstool</groupId>
+                <artifactId>reqstool-java-annotations</artifactId>
+                <version>VERSION</version>
+            </path>
+        </annotationProcessorPaths>
+    </configuration>
+</plugin>
+----
+
+Replace `VERSION` with the latest release: image:https://img.shields.io/maven-central/v/io.github.reqstool/reqstool-java-annotations[Maven Central,link=https://central.sonatype.com/artifact/io.github.reqstool/reqstool-java-annotations]
+
 Without the processor, the plugin finds no annotations.
+See xref:reqstool-java-annotations::installation.adoc[Java annotations: Installation] for details.
 
 == Add the plugin
 

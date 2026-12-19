@@ -86,7 +86,9 @@ To include integration test results, for example from `maven-failsafe-plugin`, r
 mvn verify reqstool:assemble-and-attach-zip-artifact
 ----
 
-The bare `test` phase packages no integration test results, because Failsafe runs later in the lifecycle.
+The bare `test` phase runs no integration tests, because Failsafe runs later in the lifecycle.
+It does not delete reports from an earlier `verify`, though, and the plugin packages any report that matches `testResults`.
+Run `mvn clean test` before the goal when the ZIP must not contain integration test results.
 
 == Publish the artifact
 

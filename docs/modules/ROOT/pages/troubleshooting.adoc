@@ -4,7 +4,7 @@
 == The combined annotations.yml is empty
 
 The build succeeds and `target/reqstool/annotations.yml` contains `requirement_annotations: {}`.
-The annotation processor did not run. Check the setup in xref:reqstool-java-annotations::installation.adoc#maven[Java annotations: Installation].
+The annotation processor did not run. Check the setup in xref:installation.adoc#set-up-the-annotations[Set up the annotations].
 
 == The ZIP has no test_results
 
