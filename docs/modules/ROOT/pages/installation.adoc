@@ -1,0 +1,45 @@
+= Installation
+:description: Add the reqstool Maven plugin to your pom.xml.
+
+== Set up the annotations
+
+Add the dependency and the annotation processor as described in xref:reqstool-java-annotations::installation.adoc#maven[Java annotations: Installation].
+Without the processor, the plugin finds no annotations.
+
+== Add the plugin
+
+Add the plugin to the `<plugins>` section of your `pom.xml`:
+
+.pom.xml
+[source,xml]
+----
+<plugin>
+    <groupId>io.github.reqstool</groupId>
+    <artifactId>reqstool-maven-plugin</artifactId>
+    <version>VERSION</version>
+    <executions>
+        <execution>
+            <goals>
+                <goal>assemble-and-attach-zip-artifact</goal>
+            </goals>
+        </execution>
+    </executions>
+    <configuration>
+        <datasetPath>${project.basedir}/docs/reqstool</datasetPath>
+        <testResults>
+            <testResult>target/surefire-reports/*.xml</testResult>
+            <testResult>target/failsafe-reports/*.xml</testResult>
+        </testResults>
+    </configuration>
+</plugin>
+----
+
+Replace `VERSION` with the latest release: image:https://img.shields.io/maven-central/v/io.github.reqstool/reqstool-maven-plugin[Maven Central,link=https://central.sonatype.com/artifact/io.github.reqstool/reqstool-maven-plugin]
+
+`datasetPath` points to the directory with your `requirements.yml`.
+`testResults` has no default, so list where your build writes JUnit XML files. Without it the ZIP contains no test results.
+
+== Create the dataset
+
+Create `docs/reqstool/requirements.yml` and, for automated verification, `docs/reqstool/software_verification_cases.yml`.
+See xref:reqstool::getting-started.adoc[Getting started] for a minimal dataset and xref:reqstool::data.adoc[Data] for every field.
