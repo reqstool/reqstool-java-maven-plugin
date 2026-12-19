@@ -3,7 +3,7 @@
 
 == Set up the annotations
 
-Add the dependency and the annotation processor as described in xref:reqstool-java-annotations::installation.adoc#maven[Java annotations: Installation].
+Add the dependency, and list the same artifact in `annotationProcessorPaths` of `maven-compiler-plugin`, as described in xref:reqstool-java-annotations::installation.adoc#maven[Java annotations: Installation].
 Without the processor, the plugin finds no annotations.
 
 == Add the plugin

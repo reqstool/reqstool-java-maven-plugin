@@ -77,12 +77,16 @@ INCOMPLETE (0)
 
 == Run the goal on its own
 
-The goal reads compiled annotations and test results, so run it after `test`:
+The goal reads compiled annotations and test results, so run it after the tests that produce them.
+`test` runs the unit tests only.
+To include integration test results, for example from `maven-failsafe-plugin`, run `verify`:
 
 [source,bash]
 ----
-mvn test reqstool:assemble-and-attach-zip-artifact
+mvn verify reqstool:assemble-and-attach-zip-artifact
 ----
+
+The bare `test` phase packages no integration test results, because Failsafe runs later in the lifecycle.
 
 == Publish the artifact
 
